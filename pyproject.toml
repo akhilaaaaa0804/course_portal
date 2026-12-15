@@ -1,0 +1,2 @@
+[tool.vercel]
+entrypoint = "course_portal.wsgi:application"
