@@ -1,0 +1,14 @@
+<!-- templates/accounts/register.html -->
+{% extends 'base.html' %}
+{% block title %}Register | EduReg{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 1.5rem auto;">
+    <h2 style="margin-bottom: 1rem;">Create Account</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Register</button>
+    </form>
+    <p style="margin-top: 1rem;">Already registered? <a href="{% url 'login' %}">Login here</a></p>
+</div>
+{% endblock %}

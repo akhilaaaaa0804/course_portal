@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}{{ portal_role|title }} Login | EduReg{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 440px; margin: 2rem auto; border-top: 4px solid {% if portal_role == 'ADMIN' %}#1e3a8a{% else %}#16a34a{% endif %};">
+    <h2 style="margin-bottom: 0.25rem;">{{ portal_role|title }} Portal Login</h2>
+    <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1.25rem;">
+        {% if portal_role == 'ADMIN' %}
+            Authorized course administrators only.
+        {% else %}
+            Sign in with your student account to browse and enroll in courses.
+        {% endif %}
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <p>
+            <label for="id_username">Username</label>
+            <input type="text" name="username" id="id_username" required>
+        </p>
+        <p>
+            <label for="id_password">Password</label>
+            <input type="password" name="password" id="id_password" required>
+        </p>
+        <button type="submit" class="btn {% if portal_role != 'ADMIN' %}btn-success{% endif %}">
+            Login as {{ portal_role|title }}
+        </button>
+    </form>
+
+    <p style="margin-top: 1rem; font-size: 0.9rem;">
+        No {{ portal_role|lower }} account yet?
+        <a href="{% url 'register' %}?role={{ portal_role }}">Register as {{ portal_role|title }}</a>
+    </p>
+    <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+        {% if portal_role == 'ADMIN' %}
+            Are you a student? <a href="{% url 'student_login' %}">Switch to Student Login →</a>
+        {% else %}
+            Are you an administrator? <a href="{% url 'admin_login' %}">Switch to Admin Login →</a>
+        {% endif %}
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Select Portal | EduReg{% endblock %}
+{% block content %}
+<div style="text-align: center; margin: 1.5rem 0 2rem;">
+    <h1 style="color: #1e3a8a; margin-bottom: 0.5rem;">EduReg — Online Course Registration</h1>
+    <p style="color: #64748b;">Choose your portal below to continue</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 780px; margin: 0 auto;">
+    <div class="card" style="text-align: center; border-top: 4px solid #16a34a;">
+        <h2 style="margin-bottom: 0.5rem;">Student Portal</h2>
+        <p style="color: #64748b; margin-bottom: 1.25rem;">
+            Browse available courses, search by category, enroll in subjects, and manage your registrations.
+        </p>
+        <div style="display: flex; gap: 0.6rem; justify-content: center;">
+            <a href="{% url 'student_login' %}" class="btn btn-success">Student Login</a>
+            <a href="{% url 'register' %}?role=STUDENT" class="btn btn-outline">Student Sign Up</a>
+        </div>
+    </div>
+
+    <div class="card" style="text-align: center; border-top: 4px solid #1e3a8a;">
+        <h2 style="margin-bottom: 0.5rem;">Admin Portal</h2>
+        <p style="color: #64748b; margin-bottom: 1.25rem;">
+            Create, edit, and delete courses, set seat limits, and monitor all student enrollments.
+        </p>
+        <div style="display: flex; gap: 0.6rem; justify-content: center;">
+            <a href="{% url 'admin_login' %}" class="btn">Admin Login</a>
+            <a href="{% url 'register' %}?role=ADMIN" class="btn btn-outline">Admin Sign Up</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

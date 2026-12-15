@@ -1,0 +1,52 @@
+<!-- templates/courses/dashboard.html -->
+{% extends 'base.html' %}
+{% block title %}Dashboard | Online Course Registration{% endblock %}
+{% block content %}
+<h2 style="margin-bottom: 1rem;">Welcome, {{ user.first_name|default:user.username }}</h2>
+
+<div class="grid-3">
+    <div class="card stat-card">
+        <h3>Available Courses</h3>
+        <p>{{ total_courses }}</p>
+    </div>
+    <div class="card stat-card">
+        <h3>Active Enrollments (System)</h3>
+        <p>{{ total_enrollments }}</p>
+    </div>
+    <div class="card stat-card">
+        <h3>Your Role</h3>
+        <p style="font-size: 1.4rem;">{% if is_admin %}Administrator{% else %}Student ({{ my_enrollments|length }} enrolled){% endif %}</p>
+    </div>
+</div>
+
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3>Recently Added Courses</h3>
+        <a href="{% url 'course_list' %}" class="btn">Browse All Courses</a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Instructor</th>
+                <th>Seats Left</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in recent_courses %}
+            <tr>
+                <td><strong>{{ c.code }}</strong></td>
+                <td>{{ c.title }}</td>
+                <td>{{ c.category }}</td>
+                <td>{{ c.instructor }}</td>
+                <td>{{ c.available_seats }} / {{ c.seat_limit }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No courses added yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

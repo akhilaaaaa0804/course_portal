@@ -1,0 +1,14 @@
+<!-- templates/courses/course_confirm_delete.html -->
+{% extends 'base.html' %}
+{% block title %}Delete Course | EduReg{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 2rem auto;">
+    <h2 style="margin-bottom: 0.75rem;">Confirm Delete</h2>
+    <p style="margin-bottom: 1.25rem;">Are you sure you want to delete <strong>{{ course.code }} - {{ course.title }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'course_list' %}" class="btn btn-outline">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+<!-- templates/courses/my_registrations.html -->
+{% extends 'base.html' %}
+{% block title %}Registrations | EduReg{% endblock %}
+{% block content %}
+<div class="card">
+    <h2 style="margin-bottom: 1rem;">{% if is_admin %}All Student Registrations{% else %}My Registered Courses{% endif %}</h2>
+    <table>
+        <thead>
+            <tr>
+                {% if is_admin %}<th>Student</th>{% endif %}
+                <th>Course Code</th>
+                <th>Course Title</th>
+                <th>Credits</th>
+                <th>Status</th>
+                <th>Registered On</th>
+                {% if not is_admin %}<th>Action</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in enrollments %}
+            <tr>
+                {% if is_admin %}<td>{{ item.student.username }}</td>{% endif %}
+                <td><strong>{{ item.course.code }}</strong></td>
+                <td>{{ item.course.title }}</td>
+                <td>{{ item.course.credits }}</td>
+                <td>{{ item.status }}</td>
+                <td>{{ item.registered_on|date:"d M Y, H:i" }}</td>
+                {% if not is_admin %}
+                <td>
+                    {% if item.status == 'ENROLLED' %}
+                        <a href="{% url 'drop_course' item.pk %}" class="btn btn-danger">Drop</a>
+                    {% else %}
+                        <a href="{% url 'enroll_course' item.course.pk %}" class="btn btn-success">Re-Enroll</a>
+                    {% endif %}
+                </td>
+                {% endif %}
+            </tr>
+            {% empty %}
+            <tr><td colspan="7">No registrations found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

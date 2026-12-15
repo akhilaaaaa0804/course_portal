@@ -1,0 +1,10 @@
+<!-- templates/accounts/access_denied.html -->
+{% extends 'base.html' %}
+{% block title %}Access Denied{% endblock %}
+{% block content %}
+<div class="card" style="text-align: center; max-width: 500px; margin: 3rem auto;">
+    <h2 style="color: #dc2626; margin-bottom: 0.75rem;">403 - Access Denied</h2>
+    <p style="margin-bottom: 1.25rem;">You do not have Admin permission to view or modify this resource.</p>
+    <a href="{% url 'dashboard' %}" class="btn">Return to Dashboard</a>
+</div>
+{% endblock %}

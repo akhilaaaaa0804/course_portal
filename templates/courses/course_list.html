@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Course Catalog | EduReg{% endblock %}
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+        <h2 style="margin: 0;">Course Catalog</h2>
+        {% if is_admin %}
+            <a href="{% url 'course_create' %}" class="btn">+ Add New Course</a>
+        {% endif %}
+    </div>
+
+    <form method="get" style="display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.25rem;">
+        <select name="category" style="min-width: 220px;">
+            <option value="">All Categories</option>
+            {% for value, label in categories %}
+                <option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn">Filter</button>
+        <a href="{% url 'course_list' %}" class="btn btn-outline">Reset</a>
+    </form>
+
+    {% if courses %}
+        <div style="overflow-x: auto;">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Course Title</th>
+                        <th>Category</th>
+                        <th>Instructor</th>
+                        <th>Credits</th>
+                        <th>Seats</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in courses %}
+                        <tr>
+                            <td><strong>{{ course.code }}</strong></td>
+                            <td>{{ course.title }}</td>
+                            <td>{{ course.category }}</td>
+                            <td>{{ course.instructor }}</td>
+                            <td>{{ course.credits }}</td>
+                            <td>{{ course.available_seats }} / {{ course.seat_limit }}</td>
+                            <td style="white-space: nowrap;">
+                                {% if is_admin %}
+                                    <a href="{% url 'course_update' course.pk %}" class="btn btn-sm btn-outline">Edit</a>
+                                    <a href="{% url 'course_delete' course.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                                {% else %}
+                                    {% if course.pk in enrolled_ids %}
+                                        <span class="status-enrolled">Enrolled</span>
+                                    {% elif course.available_seats > 0 %}
+                                        <a href="{% url 'enroll_course' course.pk %}" class="btn btn-sm btn-success">Enroll</a>
+                                    {% else %}
+                                        <span class="status-full">Full</span>
+                                    {% endif %}
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p style="color: #64748b;">No courses match your selected category.</p>
+    {% endif %}
+</div>
+{% endblock %}

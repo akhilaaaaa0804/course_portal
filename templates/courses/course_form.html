@@ -1,0 +1,14 @@
+<!-- templates/courses/course_form.html -->
+{% extends 'base.html' %}
+{% block title %}{{ action }} | EduReg{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 1rem auto;">
+    <h2 style="margin-bottom: 1rem;">{{ action }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Save Course</button>
+        <a href="{% url 'course_list' %}" class="btn btn-outline">Cancel</a>
+    </form>
+</div>
+{% endblock %}
